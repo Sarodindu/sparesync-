@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>SPARE SYNC · ULTRA PREMIUM MARKET</title>
+  <style>
+    /* … (keep all existing styles exactly as before, plus new modal styles) … */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    :root {
+      --bg-dark: #0b0d10;
+      --bg-panel: #121418;
+      --bg-card: rgba(18, 20, 24, 0.95);
+      --gold: #fbbf24;
+      --gold-deep: #b45309;
+      --gold-glow: rgba(251, 191, 36, 0.3);
+      --silver: #9ca3af;
+      --silver-light: #d1d5db;
+      --green-match: #10b981;
+      --green-glow: rgba(16, 185, 129, 0.4);
+      --red-mismatch: #ef4444;
+      --gradient-bg: radial-gradient(circle at 30% 40%, #1e293b, #0f1117 80%);
+      --market-card: #1e222b;
+      --border-glow: rgba(251,191,36,0.15);
+      
+      /* Attractive select colors */
+      --select-bg: linear-gradient(145deg, #1f2a3a, #0f172a);
+      --select-border: linear-gradient(90deg, #fbbf24, #a78bfa, #6ee7b7);
+      --select-glow: 0 0 15px rgba(251,191,36,0.3);
+    }
+
+    body {
+      background: var(--bg-dark);
+      background-image: var(--gradient-bg);
+      color: #edf2f7;
+      min-height: 100vh;
+      padding: 0.75rem;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* header responsive */
+    .header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .header h1 {
+      font-size: clamp(2rem, 8vw, 2.8rem);
+      font-weight: 700;
+      background: linear-gradient(140deg, #fcd34d, #a78bfa, #6ee7b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+      line-height: 1.2;
+    }
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--silver);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(251, 191, 36, 0.12);
+      padding: 0.2rem 0.9rem;
+      border-radius: 40px;
+      border: 1px solid rgba(251,191,36,0.2);
+      font-weight: 500;
+      font-size: 0.75rem;
+      color: #fcd34d;
+    }
+
+    /* responsive tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1.8rem;
+      padding: 0.5rem;
+      background: rgba(10, 12, 17, 0.5);
+      backdrop-filter: blur(16px);
+      border-radius: 3rem;
+      border: 1px solid rgba(255,255,255,0.02);
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 15px 30px -15px black;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 0.7rem 1.2rem;
+      border: none;
+      border-radius: 3rem;
+      background: transparent;
+      color: var(--silver);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    @media (max-width: 480px) {
+      .tab-btn { padding: 0.6rem 1rem; font-size: 0.85rem; }
+    }
+    .tab-btn:hover {
+      background: rgba(255,255,255,0.02);
+      color: white;
+    }
+    .tab-btn.active {
+      background: linear-gradient(145deg, #262c36, #1a1e26);
+      color: white;
+      border: 1px solid rgba(251,191,36,0.3);
+      box-shadow: 0 10px 20px -10px black;
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--bg-panel);
+      border-radius: 2rem;
+      padding: 1.5rem 1.2rem;
+      border: 1px solid rgba(251, 191, 36, 0.08);
+      box-shadow: 0 25px 45px -20px black;
+      backdrop-filter: blur(4px);
+    }
+    @media (min-width: 640px) {
+      .tab-panel { padding: 2.2rem 2rem; }
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ========== ATTRACTIVE SELECT DROPDOWNS - FIXED COLORS ========== */
+    .selector-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    @media (min-width: 640px) {
+      .selector-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      position: relative;
+    }
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--silver-light);
+      margin-left: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    /* Main select styling */
+    .field select {
+      background: var(--select-bg);
+      border: 2px solid transparent;
+      border-radius: 2rem;
+      padding: 1rem 1.5rem;
+      color: white;
+      font-size: 1rem;
+      font-weight: 500;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23fbbf24' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1.2rem center;
+      background-size: 20px;
+      position: relative;
+      z-index: 1;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      border-image: var(--select-border) 1;
+      border-style: solid;
+      border-width: 2px;
+      
+      /* Fix for dropdown option colors */
+      option {
+        background-color: #1a1e2a !important;
+        color: white !important;
+        padding: 12px !important;
+      }
+    }
+    
+    /* This fixes the white dropdown issue - forces dropdown options to be dark */
+    .field select option {
+      background-color: #1e2433 !important;
+      color: #ffffff !important;
+      font-size: 1rem;
+      padding: 12px 15px !important;
+    }
+    
+    /* For Firefox */
+    .field select option:checked {
+      background: linear-gradient(95deg, #fbbf24, #d97706) !important;
+      color: #000000 !important;
+    }
+    
+    /* For Chrome/Safari - style the dropdown */
+    .field select:focus option:hover {
+      background: #2a3344 !important;
+    }
+    
+    .field select:hover {
+      transform: scale(1.02);
+      box-shadow: var(--select-glow), 0 8px 25px rgba(0,0,0,0.6);
+      border-color: #fbbf24;
+    }
+    .field select:focus {
+      outline: none;
+      border-color: #a78bfa;
+      box-shadow: 0 0 0 4px rgba(167, 139, 250, 0.3), var(--select-glow);
+    }
+
+    .check-btn {
+      background: linear-gradient(95deg, #fbbf24, #d97706);
+      border: none;
+      border-radius: 3rem;
+      padding: 1rem 1.5rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #0b0d10;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      box-shadow: 0 15px 30px -12px #b45309;
+      transition: all 0.2s;
+      width: 100%;
+      border: 1px solid rgba(255,215,0,0.4);
+    }
+
+    /* result card - DETAILED */
+    .result-card {
+      margin-top: 2rem;
+      background: rgba(0,0,0,0.25);
+      border-radius: 2rem;
+      padding: 1.5rem;
+      border: 1px solid var(--border-glow);
+      display: none;
+    }
+    .result-card.visible { display: block; }
+    .part-title { font-size: 1.8rem; font-weight: 600; background: linear-gradient(135deg, #fbbf24, #e5e7eb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; }
+    .criteria-grid { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 1.5rem; }
+    .criterion-item { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; font-size: 1rem; padding: 0.6rem 1rem; background: rgba(255,255,255,0.02); border-radius: 2rem; }
+    .match-badge { padding: 0.2rem 0.9rem; border-radius: 2rem; font-weight: 600; font-size: 0.8rem; }
+    .match-badge.green { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid #10b981; }
+    .match-badge.red { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid #ef4444; }
+    .score-circle { width: 100px; height: 100px; border-radius: 50%; background: conic-gradient(#10b981 0% 70%, #3f3f46 70% 100%); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.6rem; margin: 1rem auto; }
+    .score-label { font-size: 1.2rem; font-weight: 500; }
+
+    /* CHAT */
+    .chat-container { background: rgba(0,0,0,0.2); border-radius: 2rem; overflow: hidden; border: 1px solid var(--border-glow); }
+    .chat-messages { height: 380px; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.8rem; background: rgba(0,0,0,0.15); }
+    .message { max-width: 90%; padding: 0.9rem 1.2rem; border-radius: 1.5rem; line-height: 1.4; font-size: 0.9rem; }
+    .message.bot { align-self: flex-start; background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.2); border-bottom-left-radius: 0.5rem; color: #e2e8f0; }
+    .message.user { align-self: flex-end; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.25); border-bottom-right-radius: 0.5rem; color: white; }
+    .chat-footer { display: flex; padding: 1rem; background: #0f1117; border-top: 1px solid var(--border-glow); }
+    .chat-footer input { flex: 1; background: #1e222b; border: none; padding: 0.9rem 1.2rem; border-radius: 3rem; color: white; font-size: 0.95rem; border: 1px solid rgba(251,191,36,0.1); }
+    .chat-footer button { background: transparent; border: 1px solid #fbbf24; color: #fbbf24; padding: 0 1.5rem; border-radius: 3rem; margin-left: 0.5rem; font-weight: 600; cursor: pointer; }
+
+    /* ========== EXTRAORDINARY PREMIUM MARKETPLACE ========== */
+    .market-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    @media (min-width: 640px) {
+      .market-header { flex-direction: row; justify-content: space-between; align-items: center; }
+    }
+
+    .market-header h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff, #fbbf24, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+      position: relative;
+      display: inline-block;
+    }
+    .market-header h2::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60%;
+      height: 3px;
+      background: linear-gradient(90deg, #fbbf24, transparent);
+      border-radius: 2px;
+    }
+
+    .market-controls {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: rgba(0,0,0,0.25);
+      padding: 0.6rem 0.8rem;
+      border-radius: 4rem;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(251,191,36,0.15);
+    }
+    .market-filter select {
+      background: #1e2532;
+      border: 1px solid rgba(251,191,36,0.3);
+      border-radius: 3rem;
+      padding: 0.7rem 2.2rem 0.7rem 1.5rem;
+      color: white;
+      font-size: 0.95rem;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23fbbf24' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(115deg, #fbbf24, #d97706, #f59e0b);
+      border: none;
+      border-radius: 3rem;
+      padding: 0.7rem 1.8rem;
+      font-weight: 600;
+      color: #0b0d10;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid rgba(255,215,0,0.6);
+      box-shadow: 0 10px 20px -8px #b45309;
+      transition: all 0.3s;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+    }
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 30px -5px #fbbf24;
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      border-radius: 3rem;
+      padding: 0.6rem 1.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      backdrop-filter: blur(8px);
+    }
+    .btn-secondary:hover {
+      background: rgba(251,191,36,0.1);
+      box-shadow: 0 0 15px var(--gold-glow);
+    }
+
+    /* listing form with glass effect */
+    .listing-form {
+      background: rgba(20, 25, 35, 0.95);
+      backdrop-filter: blur(16px);
+      border-radius: 2.5rem;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      border: 1px solid rgba(251,191,36,0.3);
+      box-shadow: 0 30px 50px -20px black, 0 0 0 1px rgba(251,191,36,0.1) inset;
+      display: none;
+    }
+    .listing-form.visible { display: block; }
+    .listing-form h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #fbbf24, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .form-row { margin-bottom: 1.2rem; }
+    .form-row label { display: block; font-size: 0.9rem; color: #fbbf24; margin-bottom: 0.3rem; font-weight: 500; letter-spacing: 0.3px; }
+    .form-row input, .form-row select, .form-row textarea { 
+      width: 100%; background: rgba(10, 15, 25, 0.8); border: 1px solid #3f4a5a; border-radius: 2rem; padding: 0.9rem 1.5rem; color: white; font-size: 0.95rem; transition: all 0.2s;
+    }
+    .form-row input:focus, .form-row select:focus { border-color: #fbbf24; outline: none; box-shadow: 0 0 0 3px rgba(251,191,36,0.2); }
+    .form-row input[type="file"] { padding: 0.7rem; background: #1a1f2c; }
+    .image-preview { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+    .preview-img { width: 80px; height: 80px; object-fit: cover; border-radius: 1.2rem; border: 3px solid var(--gold); box-shadow: 0 10px 20px -5px black; }
+    .form-actions { display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem; }
+
+    /* market grid - ultra premium cards with big images */
+    .market-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    @media (min-width: 600px) { .market-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 900px) { .market-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1200px) { .market-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .product-card {
+      background: linear-gradient(145deg, #1c212b, #151a24);
+      border-radius: 2.2rem;
+      padding: 1.5rem 1.5rem 1.8rem;
+      border: 1px solid rgba(251,191,36,0.2);
+      transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 30px 40px -25px black, 0 0 0 1px rgba(251,191,36,0.1) inset;
+      position: relative;
+      backdrop-filter: blur(4px);
+    }
+    .product-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      border-color: #fbbf24;
+      box-shadow: 0 40px 60px -20px #fbbf2440, 0 0 0 2px rgba(251,191,36,0.3) inset;
+    }
+
+    /* product image area - big & premium */
+    .product-img-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 75%; /* 4:3 ratio */
+      border-radius: 1.8rem;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      background: #0f131c;
+      border: 1px solid #3f4a5a;
+      box-shadow: 0 20px 30px -15px black;
+    }
+    .product-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s;
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.08);
+    }
+    .no-image {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(45deg, #1e2532, #0f1420);
+      color: #4f5a6b;
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .product-category {
+      font-size: 0.75rem;
+      color: #fbbf24;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    .product-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0.1rem 0 0.2rem;
+      line-height: 1.3;
+      background: linear-gradient(135deg, #ffffff, #e2e8f0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .product-spec {
+      color: #a0aec0;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      font-weight: 400;
+      border-left: 2px solid #fbbf24;
+      padding-left: 0.8rem;
+    }
+    .product-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #10b981;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 20px rgba(16,185,129,0.5);
+      letter-spacing: -0.5px;
+    }
+    
+    /* seller details with contact - ultra premium */
+    .product-seller {
+      border-top: 1px dashed rgba(251,191,36,0.3);
+      padding-top: 1.2rem;
+      margin-top: 0.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .seller-primary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .seller-name {
+      font-weight: 600;
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(251,191,36,0.08);
+      padding: 0.3rem 1rem 0.3rem 0.8rem;
+      border-radius: 2rem;
+      border: 1px solid rgba(251,191,36,0.2);
+    }
+    .seller-location {
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      font-size: 0.85rem;
+    }
+    .seller-contact {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(16, 185, 129, 0.08);
+      padding: 0.5rem 1.2rem;
+      border-radius: 3rem;
+      border: 1px solid #10b98140;
+      width: fit-content;
+    }
+    .contact-icon {
+      color: #10b981;
+      font-size: 1rem;
+    }
+    .contact-number {
+      color: #e2e8f0;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    .action-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 0.2rem;
+    }
+    .contact-btn {
+      background: linear-gradient(115deg, #fbbf24, #d97706);
+      border: none;
+      color: #0b0d10;
+      padding: 0.6rem 2rem;
+      border-radius: 3rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 10px 20px -8px #b45309;
+      border: 1px solid rgba(255,215,0,0.5);
+    }
+    .contact-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 25px -5px #fbbf24;
+    }
+
+    /* FUSION overlay (unchanged) */
+    #fusionOverlay {
+      position: fixed; inset: 0; background: rgba(5, 7, 12, 0.98); backdrop-filter: blur(20px); display: none; align-items: center; justify-content: center; z-index: 9999; opacity: 0; transition: opacity 0.5s;
+    }
+    #fusionOverlay.active { display: flex; opacity: 1; }
+    .fusion-stage { position: relative; width: min(95vw, 1200px); height: min(90vh, 700px); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(14px); opacity: 0; animation: floatOrb 2.2s ease-out forwards; }
+    .orb.source { background: radial-gradient(circle, #fbbf24, #b45309 80%); box-shadow: 0 0 100px #fbbf24; width: 120px; height: 120px; left: 10%; top: 40%; }
+    .orb.target { background: radial-gradient(circle, #94a3b8, #334155 80%); box-shadow: 0 0 100px #94a3b8; width: 120px; height: 120px; right: 10%; top: 40%; }
+    @media (min-width: 640px) {
+      .orb.source { width: 160px; height: 160px; left: 18%; }
+      .orb.target { width: 160px; height: 160px; right: 18%; }
+    }
+    .fusion-core-glow { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); width: 200px; height: 200px; background: radial-gradient(circle, #10b981, transparent 80%); border-radius: 50%; opacity: 0; animation: coreThrob 2s 0.9s forwards; }
+    .beam { position: absolute; height: 8px; background: linear-gradient(90deg, transparent, #fbbf24, #10b981, #94a3b8, transparent); width: 100%; top: 40%; opacity: 0; animation: beamSlide 1.4s 0.6s forwards; }
+    .bike-tag { position: absolute; font-weight: 700; font-size: 1.2rem; background: rgba(0,0,0,0.7); padding: 0.3rem 1rem; border-radius: 3rem; opacity: 0; animation: fadeTag 0.5s 0.9s forwards; }
+    @media (min-width: 640px) { .bike-tag { font-size: 1.8rem; padding: 0.5rem 1.8rem; } }
+    .tag-left { left: 5%; top: 58%; color: #fbbf24; }
+    .tag-right { right: 5%; top: 58%; color: #cbd5e1; }
+    .tech-comparison-panel { position: absolute; top: 15%; left: 50%; transform: translateX(-50%); display: flex; gap: 1rem; background: rgba(10,12,20,0.9); padding: 0.8rem 1.5rem; border-radius: 3rem; border: 1px solid #fbbf2440; opacity: 0; animation: fadeTag 0.5s 1.2s forwards; flex-wrap: wrap; justify-content: center; }
+    .detailed-specs { position: absolute; bottom: 18%; left: 5%; right: 5%; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; background: rgba(0,0,0,0.7); padding: 1rem; border-radius: 3rem; border: 1px solid #10b98140; opacity: 0; animation: fadeTag 0.5s 1.6s forwards; }
+    .fusion-message { position: absolute; bottom: 5%; text-align: center; font-size: 1.2rem; color: #10b981; opacity: 0; animation: fadeTag 0.5s 2.2s forwards; }
+    @media (min-width: 640px) { .fusion-message { font-size: 2rem; } }
+
+    @keyframes floatOrb { 0% { opacity: 0; transform: translateY(-50%) scale(0.5); } 100% { opacity: 1; transform: translateY(-50%) scale(1); } }
+    @keyframes coreThrob { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); } 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1); } }
+    @keyframes beamSlide { 0% { opacity: 0; width: 0%; left: 50%; } 100% { opacity: 0.9; width: 100%; left: 0%; } }
+    @keyframes fadeTag { to { opacity: 1; } }
+
+    footer { margin-top: 2.5rem; text-align: center; color: #5f6b7a; font-size: 0.8rem; }
+
+    /* ===== NEW: DEDICATED WHATSAPP-STYLE CHAT MODAL ===== */
+    .chat-modal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(5, 7, 12, 0.98);
+      backdrop-filter: blur(20px);
+      z-index: 10000;
+      display: none;
+      flex-direction: column;
+      padding: 1rem;
+    }
+    .chat-modal.active {
+      display: flex;
+    }
+    .chat-modal-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.8rem 1rem;
+      background: #0f1117;
+      border-radius: 3rem;
+      margin-bottom: 1rem;
+      border: 1px solid #fbbf2440;
+    }
+    .chat-modal-header .seller-info {
+      flex: 1;
+      font-weight: 600;
+      color: #fbbf24;
+    }
+    .chat-modal-header button {
+      background: transparent;
+      border: 1px solid #ef4444;
+      color: #ef4444;
+      padding: 0.5rem 1.5rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chat-modal-messages {
+      flex: 1;
+      overflow-y: auto;
+      background: rgba(0,0,0,0.3);
+      border-radius: 2rem;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .modal-message {
+      max-width: 80%;
+      padding: 0.9rem 1.4rem;
+      border-radius: 2rem;
+      line-height: 1.4;
+      font-size: 0.95rem;
+    }
+    .modal-message.seller {
+      align-self: flex-start;
+      background: rgba(251,191,36,0.15);
+      border: 1px solid rgba(251,191,36,0.3);
+      color: white;
+    }
+    .modal-message.buyer {
+      align-self: flex-end;
+      background: rgba(16,185,129,0.2);
+      border: 1px solid #10b98140;
+      color: #e2e8f0;
+    }
+    .chat-modal-footer {
+      display: flex;
+      gap: 0.8rem;
+      background: #0f1117;
+      padding: 1rem;
+      border-radius: 4rem;
+      border: 1px solid #fbbf2440;
+    }
+    .chat-modal-footer input {
+      flex: 1;
+      background: #1e222b;
+      border: none;
+      padding: 1rem 1.5rem;
+      border-radius: 3rem;
+      color: white;
+      border: 1px solid #fbbf2410;
+    }
+    .chat-modal-footer button {
+      background: linear-gradient(115deg, #fbbf24, #d97706);
+      border: none;
+      border-radius: 3rem;
+      padding: 0 2rem;
+      font-weight: 700;
+      color: #0b0d10;
+      cursor: pointer;
+    }
+    .chat-modal-footer button:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 15px #fbbf24;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>⚡ SPARE SYNC ⚡</h1>
+    <div class="subtitle">
+      <span class="badge">10 BIKES · 50 PARTS</span>
+      <span class="badge">SMART AI · MARKETPLACE</span>
+      <span class="badge">UPLOAD PHOTOS</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-panel="checker">🔧 COMPATIBILITY</button>
+    <button class="tab-btn" data-panel="chat">🧠 AI ASSISTANT</button>
+    <button class="tab-btn" data-panel="market">🛒 MARKETPLACE</button>
+  </div>
+
+  <!-- CHECKER PANEL (unchanged) -->
+  <div id="checkerPanel" class="tab-panel active">
+    <div class="selector-grid">
+      <div class="field"><label>🏍️ SOURCE</label><select id="srcBike"></select></div>
+      <div class="field"><label>🎯 TARGET</label><select id="tgtBike"></select></div>
+      <div class="field"><label>🔩 PART</label><select id="partSelect"></select></div>
+    </div>
+    <button class="check-btn" onclick="initiateCompatibility()"><span>✨ ANALYZE COMPATIBILITY ✨</span></button>
+    <div id="resultPanel" class="result-card"></div>
+  </div>
+
+  <!-- CHAT PANEL (unchanged) + added ENTER key listener -->
+  <div id="chatPanel" class="tab-panel">
+    <div class="chat-container">
+      <div class="chat-messages" id="chatMessages">
+        <div class="message bot">
+          <b>🧠 SPARE SYNC AI ready</b><br>Tell me your bike first, e.g. “my bike is ns200” or “i have pulsar 150”<br>Then ask about any part (front disc, chain sprocket, abs...)
+        </div>
+      </div>
+      <div class="chat-footer">
+        <input id="chatInput" placeholder="e.g., front disc for apache 200" autocomplete="off">
+        <button onclick="handleChat()">SEND</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARKETPLACE PANEL -->
+  <div id="marketPanel" class="tab-panel">
+    <div class="market-header">
+      <h2>🛒 PREMIUM PARTS MARKET</h2>
+      <div class="market-controls">
+        <div class="market-filter">
+          <select id="marketCategory">
+            <option value="all">All categories</option>
+            <option value="brake">Brake system</option>
+            <option value="engine">Engine parts</option>
+            <option value="suspension">Suspension</option>
+            <option value="electrical">Electrical</option>
+            <option value="transmission">Transmission</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="toggleListingForm()">➕ SELL PART</button>
+      </div>
+    </div>
+
+    <!-- Listing form (unchanged) -->
+    <div id="listingForm" class="listing-form">
+      <h3>📸 list your premium part</h3>
+      <div class="form-row"><label>Part name</label><input type="text" id="partName" placeholder="e.g., Front Disc Rotor"></div>
+      <div class="form-row"><label>Category</label><select id="partCategory"><option value="brake">Brake</option><option value="engine">Engine</option><option value="suspension">Suspension</option><option value="electrical">Electrical</option><option value="transmission">Transmission</option></select></div>
+      <div class="form-row"><label>Specifications / compatible models</label><input type="text" id="partSpec" placeholder="e.g., NS200, 300mm"></div>
+      <div class="form-row"><label>Price (₹)</label><input type="number" id="partPrice" placeholder="1999"></div>
+      <div class="form-row"><label>Seller name</label><input type="text" id="sellerName" placeholder="MotoWorks"></div>
+      <div class="form-row"><label>📍 Location</label><input type="text" id="sellerLocation" placeholder="Delhi"></div>
+      <div class="form-row"><label>📞 Contact number</label><input type="text" id="sellerPhone" placeholder="+91 98765 43210"></div>
+      <div class="form-row"><label>Upload images (max 3)</label><input type="file" id="imageUpload" accept="image/*" multiple onchange="previewImages()"><div class="image-preview" id="imagePreview"></div></div>
+      <div class="form-actions"><button class="btn-secondary" onclick="toggleListingForm()">Cancel</button><button class="btn-primary" onclick="publishListing()">Publish Listing</button></div>
+    </div>
+
+    <!-- Market grid -->
+    <div class="market-grid" id="marketGrid"></div>
+  </div>
+
+  <footer>detailed analysis · smart AI · upload photos · mobile ready</footer>
+</div>
+
+<!-- FUSION OVERLAY (unchanged) -->
+<div id="fusionOverlay" class="fusion-overlay">
+  <div class="fusion-stage">
+    <div class="orb source"></div><div class="orb target"></div><div class="beam"></div><div class="fusion-core-glow"></div>
+    <div class="bike-tag tag-left" id="sourceTag">Pulsar</div>
+    <div class="bike-tag tag-right" id="targetTag">NS200</div>
+    <div class="tech-comparison-panel" id="techComparisonTop"></div>
+    <div class="detailed-specs" id="detailedSpecs"></div>
+    <div class="fusion-message">🔬 FUSION · TECHNICAL</div>
+  </div>
+</div>
+
+<!-- ===== NEW WHATSAPP-STYLE CHAT MODAL - COMPLETELY EMPTY INITIALLY ===== -->
+<div id="chatModal" class="chat-modal">
+  <div class="chat-modal-header">
+    <span class="seller-info" id="modalSellerInfo">Chat with Seller</span>
+    <button onclick="closeChatModal()">✖ CLOSE</button>
+  </div>
+  <div class="chat-modal-messages" id="chatModalMessages">
+    <!-- No pre-written dialogues - completely empty for user input -->
+  </div>
+  <div class="chat-modal-footer">
+    <input id="modalChatInput" placeholder="Type your message..." autocomplete="off">
+    <button onclick="sendModalMessage()">SEND</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- FULL BIKE DATA (unchanged) ----------
+    const bikes = {
+      pulsar150: { name:"Bajaj Pulsar 150", cc:"149cc", cooling:"air-cooled", frontDisc:"240mm", rearDisc:"no", chain:"428", wheel:"17\"", abs:"no", fork:"telescopic", brake:"single-channel" },
+      pulsar220: { name:"Bajaj Pulsar 220F", cc:"220cc", cooling:"oil-cooled", frontDisc:"260mm", rearDisc:"no", chain:"428", wheel:"17\"", abs:"no", fork:"telescopic", brake:"single-channel" },
+      apache160: { name:"TVS Apache 160", cc:"159cc", cooling:"air-cooled", frontDisc:"270mm", rearDisc:"no", chain:"428", wheel:"17\"", abs:"no", fork:"telescopic", brake:"single-channel" },
+      apache200: { name:"TVS Apache 200", cc:"197cc", cooling:"oil-cooled", frontDisc:"270mm", rearDisc:"yes", chain:"520", wheel:"17\"", abs:"dual-channel", fork:"upside-down", brake:"dual-channel" },
+      fzv3: { name:"Yamaha FZ V3", cc:"149cc", cooling:"air-cooled", frontDisc:"282mm", rearDisc:"yes", chain:"428", wheel:"17\"", abs:"dual-channel", fork:"telescopic", brake:"dual-channel" },
+      mt15: { name:"Yamaha MT-15", cc:"155cc", cooling:"liquid-cooled", frontDisc:"282mm", rearDisc:"yes", chain:"428", wheel:"17\"", abs:"dual-channel", fork:"upside-down", brake:"dual-channel" },
+      ns200: { name:"Bajaj NS200", cc:"199cc", cooling:"liquid-cooled", frontDisc:"300mm", rearDisc:"yes", chain:"520", wheel:"17\"", abs:"dual-channel", fork:"upside-down", brake:"dual-channel" },
+      r15: { name:"Yamaha R15", cc:"155cc", cooling:"liquid-cooled", frontDisc:"282mm", rearDisc:"yes", chain:"428", wheel:"17\"", abs:"dual-channel", fork:"upside-down", brake:"dual-channel" },
+      gixxer: { name:"Suzuki Gixxer", cc:"155cc", cooling:"air-cooled", frontDisc:"266mm", rearDisc:"yes", chain:"428", wheel:"17\"", abs:"dual-channel", fork:"telescopic", brake:"dual-channel" },
+      hornet: { name:"Honda Hornet 160", cc:"162cc", cooling:"air-cooled", frontDisc:"276mm", rearDisc:"yes", chain:"428", wheel:"17\"", abs:"dual-channel", fork:"telescopic", brake:"dual-channel" }
+    };
+
+    // ---------- FULL PARTS LIST (unchanged) ----------
+    const parts = [
+      { id:"front_disc", name:"Front Disc Rotor", crit:["frontDisc","wheel","brake"] },
+      { id:"rear_disc", name:"Rear Disc Rotor", crit:["rearDisc","wheel","brake"] },
+      { id:"front_caliper", name:"Front Caliper", crit:["frontDisc","brake"] },
+      { id:"rear_caliper", name:"Rear Caliper", crit:["rearDisc","brake"] },
+      { id:"master_cyl", name:"Master Cylinder", crit:["brake"] },
+      { id:"chain_sprocket", name:"Chain & Sprocket", crit:["chain","cc"] },
+      { id:"front_fork", name:"Front Fork", crit:["fork","wheel"] },
+      { id:"rear_shock", name:"Rear Shock", crit:["cc","wheel"] },
+      { id:"engine_mount", name:"Engine Mount", crit:["cc"] },
+      { id:"ecu", name:"ECU", crit:["cc","cooling"] },
+      { id:"radiator", name:"Radiator", crit:["cooling"] },
+      { id:"abs_module", name:"ABS Unit", crit:["abs","brake"] },
+      { id:"front_wheel", name:"Front Wheel", crit:["wheel"] },
+      { id:"rear_wheel", name:"Rear Wheel", crit:["wheel","chain"] },
+      { id:"clutch_plate", name:"Clutch Plates", crit:["cc"] },
+      { id:"speedo", name:"Speedometer", crit:["wheel"] },
+      { id:"headlight", name:"Headlight", crit:["cc"] },
+      { id:"tail_light", name:"Tail Light", crit:[] },
+      { id:"indicators", name:"Turn signals", crit:[] },
+      { id:"fuel_tank", name:"Fuel Tank", crit:["cc"] },
+      { id:"handlebar", name:"Handlebar", crit:["fork"] },
+      { id:"exhaust", name:"Exhaust", crit:["cc","cooling"] },
+      { id:"airbox", name:"Airbox", crit:["cc"] },
+      { id:"battery", name:"Battery", crit:["cc"] },
+      { id:"starter", name:"Starter motor", crit:["cc"] },
+      { id:"swingarm", name:"Swingarm", crit:["wheel","chain"] },
+      { id:"front_mudguard", name:"Front fender", crit:["wheel","fork"] },
+      { id:"rear_mudguard", name:"Rear fender", crit:["wheel"] }
+    ];
+
+    // populate dropdowns (unchanged)
+    const srcSelect = document.getElementById('srcBike');
+    const tgtSelect = document.getElementById('tgtBike');
+    const partSelect = document.getElementById('partSelect');
+    Object.keys(bikes).forEach(k => { 
+      const opt1 = new Option(bikes[k].name, k);
+      const opt2 = new Option(bikes[k].name, k);
+      srcSelect.add(opt1); 
+      tgtSelect.add(opt2); 
+    });
+    parts.forEach(p => partSelect.add(new Option(p.name, p.id)));
+
+    srcSelect.value = 'pulsar150';
+    tgtSelect.value = 'ns200';
+    partSelect.value = 'front_disc';
+
+    // ---------- MARKETPLACE with premium structure & images ----------
+    let listings = JSON.parse(localStorage.getItem('marketListings')) || [];
+    if (listings.length === 0) {
+      listings = [
+        { name:"Front Disc Rotor 300mm", category:"brake", spec:"NS200 · 300mm floating", price:2850, seller:"MotoSpares", loc:"Delhi", phone:"+91 98765 43210", imgData:[] },
+        { name:"Chain Sprocket 520", category:"transmission", spec:"Pulsar/NS · heavy duty", price:1950, seller:"GearUP", loc:"Mumbai", phone:"+91 99887 66554", imgData:[] },
+        { name:"USD Fork 41mm", category:"suspension", spec:"Apache 200 · fully adjustable", price:12500, seller:"RideTech", loc:"B'lore", phone:"+91 91234 56789", imgData:[] },
+        { name:"Radiator + fan", category:"engine", spec:"MT-15 / R15", price:5200, seller:"CoolBikes", loc:"Chennai", phone:"+91 98765 12345", imgData:[] },
+      ];
+    }
+    let selectedImages = [];
+
+    window.previewImages = function() {
+      const files = document.getElementById('imageUpload').files;
+      const preview = document.getElementById('imagePreview');
+      preview.innerHTML = '';
+      selectedImages = [];
+      for (let i=0; i<Math.min(files.length, 3); i++) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.className = 'preview-img';
+          preview.appendChild(img);
+          selectedImages.push(e.target.result);
+        };
+        reader.readAsDataURL(files[i]);
+      }
+    };
+
+    window.toggleListingForm = function() {
+      document.getElementById('listingForm').classList.toggle('visible');
+    };
+
+    window.publishListing = function() {
+      const name = document.getElementById('partName').value;
+      const cat = document.getElementById('partCategory').value;
+      const spec = document.getElementById('partSpec').value;
+      const price = document.getElementById('partPrice').value;
+      const seller = document.getElementById('sellerName').value;
+      const loc = document.getElementById('sellerLocation').value;
+      const phone = document.getElementById('sellerPhone').value;
+      if (!name || !cat || !spec || !price || !seller || !loc || !phone) return alert('Please fill all fields including contact number');
+      const newListing = { name, category:cat, spec, price:Number(price), seller, loc, phone, imgData: selectedImages.slice() };
+      listings.unshift(newListing);
+      localStorage.setItem('marketListings', JSON.stringify(listings));
+      toggleListingForm();
+      document.getElementById('partName').value = '';
+      document.getElementById('partSpec').value = '';
+      document.getElementById('partPrice').value = '';
+      document.getElementById('sellerName').value = '';
+      document.getElementById('sellerLocation').value = '';
+      document.getElementById('sellerPhone').value = '';
+      document.getElementById('imagePreview').innerHTML = '';
+      selectedImages = [];
+      renderMarketplace();
+    };
+
+    window.renderMarketplace = function() {
+      const f = document.getElementById('marketCategory')?.value || 'all';
+      const filtered = listings.filter(i => f === 'all' ? true : i.category === f);
+      const grid = document.getElementById('marketGrid');
+      grid.innerHTML = filtered.map(item => {
+        const imgHtml = item.imgData && item.imgData.length 
+          ? `<img class="product-img" src="${item.imgData[0]}" alt="part">` 
+          : `<div class="no-image">📷 no preview</div>`;
+        return `
+        <div class="product-card">
+          <div class="product-img-wrapper">${imgHtml}</div>
+          <div class="product-category">${item.category}</div>
+          <div class="product-name">${item.name}</div>
+          <div class="product-spec">${item.spec}</div>
+          <div class="product-price">₹${item.price}</div>
+          <div class="product-seller">
+            <div class="seller-primary">
+              <span class="seller-name"><span>👤</span> ${item.seller}</span>
+              <span class="seller-location"><span>📍</span> ${item.loc}</span>
+            </div>
+            <div class="seller-contact">
+              <span class="contact-icon">📞</span>
+              <span class="contact-number">${item.phone || '+91 00000 00000'}</span>
+            </div>
+            <div class="action-row">
+              <button class="contact-btn" onclick="openChatModal('${item.seller}', '${item.phone}')">💬 CHAT / BUY</button>
+            </div>
+          </div>
+        </div>`}).join('');
+    };
+
+    document.getElementById('marketCategory').addEventListener('change', renderMarketplace);
+
+    // ---------- CHAT MODAL (whatsapp style) - COMPLETELY EMPTY INITIALLY ----------
+    window.openChatModal = function(sellerName, phone) {
+      document.getElementById('modalSellerInfo').innerText = `Chat with ${sellerName} (${phone})`;
+      // Clear all previous messages - start with empty chat
+      document.getElementById('chatModalMessages').innerHTML = '';
+      document.getElementById('chatModal').classList.add('active');
+    };
+    
+    window.closeChatModal = function() {
+      document.getElementById('chatModal').classList.remove('active');
+    };
+    
+    window.sendModalMessage = function() {
+      const input = document.getElementById('modalChatInput');
+      const txt = input.value.trim();
+      if (!txt) return;
+      
+      const msgContainer = document.getElementById('chatModalMessages');
+      
+      // Add user message
+      const buyerMsg = document.createElement('div');
+      buyerMsg.className = 'modal-message buyer';
+      buyerMsg.innerText = txt;
+      msgContainer.appendChild(buyerMsg);
+      
+      // Clear input
+      input.value = '';
+      
+      // Auto scroll to bottom
+      msgContainer.scrollTop = msgContainer.scrollHeight;
+      
+      // Optional: Simulate seller typing indicator or auto-reply
+      // You can remove this if you don't want any auto-replies
+      setTimeout(() => {
+        const typingIndicator = document.createElement('div');
+        typingIndicator.className = 'modal-message seller';
+        typingIndicator.innerText = '...';
+        typingIndicator.style.opacity = '0.7';
+        msgContainer.appendChild(typingIndicator);
+        msgContainer.scrollTop = msgContainer.scrollHeight;
+        
+        setTimeout(() => {
+          // Remove typing indicator and add actual reply
+          msgContainer.removeChild(typingIndicator);
+          const reply = document.createElement('div');
+          reply.className = 'modal-message seller';
+          reply.innerText = 'Thanks for your message. The seller will respond shortly.';
+          msgContainer.appendChild(reply);
+          msgContainer.scrollTop = msgContainer.scrollHeight;
+        }, 1500);
+      }, 500);
+    };
+
+    // ---------- FUSION / DETAILED COMPATIBILITY (unchanged) ----------
+    window.initiateCompatibility = function() {
+      const srcKey = srcSelect.value;
+      const tgtKey = tgtSelect.value;
+      const partId = partSelect.value;
+      if (!srcKey || !tgtKey || !partId) return alert('select all fields');
+
+      const srcBike = bikes[srcKey];
+      const tgtBike = bikes[tgtKey];
+      const part = parts.find(p => p.id === partId);
+
+      document.getElementById('sourceTag').innerText = srcBike.name.split(' ').slice(0,2).join(' ');
+      document.getElementById('targetTag').innerText = tgtBike.name.split(' ').slice(0,2).join(' ');
+
+      let topHtml = '';
+      part.crit.slice(0,3).forEach(c => {
+        topHtml += `<div class="tech-item"><div class="tech-label">${c}</div><div class="tech-value">${srcBike[c]||'—'} → ${tgtBike[c]||'—'}</div></div>`;
+      });
+      document.getElementById('techComparisonTop').innerHTML = topHtml;
+      document.getElementById('detailedSpecs').innerHTML = `
+        <div><span class="spec-title">DISPLACEMENT</span> ${srcBike.cc} → ${tgtBike.cc}</div>
+        <div><span class="spec-title">COOLING</span> ${srcBike.cooling} → ${tgtBike.cooling}</div>
+        <div><span class="spec-title">CHAIN</span> ${srcBike.chain} → ${tgtBike.chain}</div>
+        <div><span class="spec-title">BRAKE</span> ${srcBike.brake} → ${tgtBike.brake}</div>
+      `;
+
+      const overlay = document.getElementById('fusionOverlay');
+      overlay.classList.add('active');
+
+      setTimeout(() => {
+        overlay.classList.remove('active');
+        let matchCount = 0;
+        let itemsHtml = '';
+        part.crit.forEach(c => {
+          const sVal = srcBike[c];
+          const tVal = tgtBike[c];
+          const isMatch = sVal === tVal;
+          if (isMatch) matchCount++;
+          const statusClass = isMatch ? 'green' : 'red';
+          const symbol = isMatch ? '✅' : '❌';
+          itemsHtml += `<div class="criterion-item"><span style="flex:1; text-transform:capitalize;">${c} : ${sVal} → ${tVal}</span><span class="match-badge ${statusClass}">${symbol} ${isMatch ? 'match' : 'mismatch'}</span></div>`;
+        });
+        const total = part.crit.length || 1;
+        const percent = Math.round((matchCount / total) * 100);
+        let verdict = percent === 100 ? '✅ FULLY COMPATIBLE — direct fit' : percent >= 70 ? '🟢 GOOD MATCH — minor mods' : percent >= 40 ? '🟡 PARTIAL — significant work' : '🔴 POOR / NOT COMPATIBLE';
+        const circleStyle = `background: conic-gradient(#10b981 0% ${percent}%, #3f3f46 ${percent}% 100%);`;
+        const resultHtml = `<div class="part-title">${part.name}</div><div class="criteria-grid">${itemsHtml}</div><div style="display:flex; flex-direction:column; align-items:center; gap:0.8rem"><div class="score-circle" style="${circleStyle}"><span style="background:#121418; padding:0.4rem 1rem; border-radius:4rem;">${percent}%</span></div><div class="score-label ${percent>=70?'green-text':'gold-text'}">${verdict}</div></div>`;
+        document.getElementById('resultPanel').innerHTML = resultHtml;
+        document.getElementById('resultPanel').classList.add('visible');
+      }, 4000);
+    };
+
+    // ---------- CHAT (with ENTER key listener) ----------
+    let userBike = null;
+
+    window.handleChat = function() {
+      const input = document.getElementById('chatInput');
+      const msg = input.value.trim();
+      if (!msg) return;
+      addMessage(msg, 'user');
+      input.value = '';
+
+      const lower = msg.toLowerCase();
+
+      let detectedBike = null;
+      Object.entries(bikes).forEach(([key, b]) => {
+        if (lower.includes(key) || lower.includes(b.name.toLowerCase()) || lower.includes(b.name.split(' ').pop().toLowerCase())) {
+          detectedBike = key;
+        }
+      });
+
+      if (detectedBike) {
+        userBike = detectedBike;
+        addMessage(`✅ Source bike set to <b>${bikes[detectedBike].name}</b>. Now ask about a part (e.g., front fork, chain sprocket)`, 'bot');
+        return;
+      }
+
+      const matchedPart = parts.find(p => 
+        lower.includes(p.id.replace('_',' ')) || lower.includes(p.name.toLowerCase())
+      );
+
+      if (!matchedPart) {
+        addMessage('❌ Part not recognized. Try: front disc, rear shock, abs module, chain sprocket...', 'bot');
+        return;
+      }
+
+      if (!userBike) {
+        addMessage('⚠️ Please tell me your bike first (e.g., "my bike is ns200" or "I have pulsar 150")', 'bot');
+        return;
+      }
+
+      const sourceBike = bikes[userBike];
+      let suggestions = [];
+      Object.keys(bikes).forEach(k => {
+        if (k === userBike) return;
+        let match = 0;
+        matchedPart.crit.forEach(c => {
+          if (bikes[k][c] === sourceBike[c]) match++;
+        });
+        const total = matchedPart.crit.length || 1;
+        const pct = Math.round((match / total) * 100);
+        suggestions.push({ name: bikes[k].name, pct, key: k });
+      });
+
+      suggestions.sort((a,b) => b.pct - a.pct);
+      let reply = `<b>${matchedPart.name}</b> from <b>${sourceBike.name}</b> → donor compatibility:<br>`;
+      suggestions.slice(0,6).forEach(s => {
+        const color = s.pct >= 70 ? '#10b981' : (s.pct >= 40 ? '#fbbf24' : '#9ca3af');
+        reply += `<span style="color:${color}">• ${s.name} (${s.pct}%)</span><br>`;
+      });
+      addMessage(reply, 'bot');
+    };
+
+    function addMessage(text, sender) {
+      const chat = document.getElementById('chatMessages');
+      const msgDiv = document.createElement('div');
+      msgDiv.className = `message ${sender}`;
+      msgDiv.innerHTML = text;
+      chat.appendChild(msgDiv);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    // ENTER key listener for main chat input
+    document.getElementById('chatInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleChat();
+      }
+    });
+
+    // ENTER key listener for modal chat input
+    document.getElementById('modalChatInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        sendModalMessage();
+      }
+    });
+
+    // tab switching
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', e => {
+      document.querySelectorAll('.tab-btn').forEach(bb => bb.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      b.classList.add('active');
+      document.getElementById(b.dataset.panel + 'Panel').classList.add('active');
+    }));
+
+    renderMarketplace();
+    addMessage('💡 Try: "my bike is fz v3" then "front fork compatibility"', 'bot');
+  })();
+</script>
+</body>
+</html>

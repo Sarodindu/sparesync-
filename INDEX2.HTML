@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>SPARE SYNC · ULTRA PREMIUM MARKET</title>
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>⚡ SPARE SYNC ⚡</h1>
+    <div class="subtitle">
+      <span class="badge">10 BIKES · 50 PARTS</span>
+      <span class="badge">SMART AI · MARKETPLACE</span>
+      <span class="badge">UPLOAD PHOTOS</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-panel="checker">🔧 COMPATIBILITY</button>
+    <button class="tab-btn" data-panel="chat">🧠 AI ASSISTANT</button>
+    <button class="tab-btn" data-panel="market">🛒 MARKETPLACE</button>
+  </div>
+
+  <!-- CHECKER PANEL -->
+  <div id="checkerPanel" class="tab-panel active">
+    <div class="selector-grid">
+      <div class="field"><label>🏍️ SOURCE</label><select id="srcBike"></select></div>
+      <div class="field"><label>🎯 TARGET</label><select id="tgtBike"></select></div>
+      <div class="field"><label>🔩 PART</label><select id="partSelect"></select></div>
+    </div>
+    <button class="check-btn" onclick="initiateCompatibility()"><span>✨ ANALYZE COMPATIBILITY ✨</span></button>
+    <div id="resultPanel" class="result-card"></div>
+  </div>
+
+  <!-- CHAT PANEL -->
+  <div id="chatPanel" class="tab-panel">
+    <div class="chat-container">
+      <div class="chat-messages" id="chatMessages">
+        <div class="message bot">
+          <b>🧠 SPARE SYNC AI ready</b><br>Tell me your bike first, e.g. “my bike is ns200” or “i have pulsar 150”<br>Then ask about any part (front disc, chain sprocket, abs...)
+        </div>
+      </div>
+      <div class="chat-footer">
+        <input id="chatInput" placeholder="e.g., front disc for apache 200" autocomplete="off">
+        <button onclick="handleChat()">SEND</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARKETPLACE PANEL -->
+  <div id="marketPanel" class="tab-panel">
+    <div class="market-header">
+      <h2>🛒 PREMIUM PARTS MARKET</h2>
+      <div class="market-controls">
+        <div class="market-filter">
+          <select id="marketCategory">
+            <option value="all">All categories</option>
+            <option value="brake">Brake system</option>
+            <option value="engine">Engine parts</option>
+            <option value="suspension">Suspension</option>
+            <option value="electrical">Electrical</option>
+            <option value="transmission">Transmission</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="toggleListingForm()">➕ SELL PART</button>
+      </div>
+    </div>
+
+    <!-- Listing form -->
+    <div id="listingForm" class="listing-form">
+      <h3>📸 list your premium part</h3>
+      <div class="form-row"><label>Part name</label><input type="text" id="partName" placeholder="e.g., Front Disc Rotor"></div>
+      <div class="form-row"><label>Category</label><select id="partCategory"><option value="brake">Brake</option><option value="engine">Engine</option><option value="suspension">Suspension</option><option value="electrical">Electrical</option><option value="transmission">Transmission</option></select></div>
+      <div class="form-row"><label>Specifications / compatible models</label><input type="text" id="partSpec" placeholder="e.g., NS200, 300mm"></div>
+      <div class="form-row"><label>Price (₹)</label><input type="number" id="partPrice" placeholder="1999"></div>
+      <div class="form-row"><label>Seller name</label><input type="text" id="sellerName" placeholder="MotoWorks"></div>
+      <div class="form-row"><label>📍 Location</label><input type="text" id="sellerLocation" placeholder="Delhi"></div>
+      <div class="form-row"><label>📞 Contact number</label><input type="text" id="sellerPhone" placeholder="+91 98765 43210"></div>
+      <div class="form-row"><label>Upload images (max 3)</label><input type="file" id="imageUpload" accept="image/*" multiple onchange="previewImages()"><div class="image-preview" id="imagePreview"></div></div>
+      <div class="form-actions"><button class="btn-secondary" onclick="toggleListingForm()">Cancel</button><button class="btn-primary" onclick="publishListing()">Publish Listing</button></div>
+    </div>
+
+    <!-- Market grid -->
+    <div class="market-grid" id="marketGrid"></div>
+  </div>
+
+  <footer>detailed analysis · smart AI · upload photos · mobile ready</footer>
+</div>
+
+<!-- FUSION OVERLAY -->
+<div id="fusionOverlay" class="fusion-overlay">
+  <div class="fusion-stage">
+    <div class="orb source"></div><div class="orb target"></div><div class="beam"></div><div class="fusion-core-glow"></div>
+    <div class="bike-tag tag-left" id="sourceTag">Pulsar</div>
+    <div class="bike-tag tag-right" id="targetTag">NS200</div>
+    <div class="tech-comparison-panel" id="techComparisonTop"></div>
+    <div class="detailed-specs" id="detailedSpecs"></div>
+    <div class="fusion-message">🔬 FUSION · TECHNICAL</div>
+  </div>
+</div>
+
+<!-- CHAT MODAL -->
+<div id="chatModal" class="chat-modal">
+  <div class="chat-modal-header">
+    <span class="seller-info" id="modalSellerInfo">Chat with Seller</span>
+    <button onclick="closeChatModal()">✖ CLOSE</button>
+  </div>
+  <div class="chat-modal-messages" id="chatModalMessages"></div>
+  <div class="chat-modal-footer">
+    <input id="modalChatInput" placeholder="Type your message..." autocomplete="off">
+    <button onclick="sendModalMessage()">SEND</button>
+  </div>
+</div>
+
+<!-- JavaScript Files -->
+<script src="js/data/bikes.js"></script>
+<script src="js/data/parts.js"></script>
+<script src="js/utils/storage.js"></script>
+<script src="js/modules/compatibility.js"></script>
+<script src="js/modules/chat.js"></script>
+<script src="js/modules/marketplace.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

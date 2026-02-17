@@ -1,0 +1,75 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+:root {
+  --bg-dark: #0b0d10;
+  --bg-panel: #121418;
+  --bg-card: rgba(18, 20, 24, 0.95);
+  --gold: #fbbf24;
+  --gold-deep: #b45309;
+  --gold-glow: rgba(251, 191, 36, 0.3);
+  --silver: #9ca3af;
+  --silver-light: #d1d5db;
+  --green-match: #10b981;
+  --green-glow: rgba(16, 185, 129, 0.4);
+  --red-mismatch: #ef4444;
+  --gradient-bg: radial-gradient(circle at 30% 40%, #1e293b, #0f1117 80%);
+  --market-card: #1e222b;
+  --border-glow: rgba(251,191,36,0.15);
+  --select-bg: linear-gradient(145deg, #1f2a3a, #0f172a);
+  --select-border: linear-gradient(90deg, #fbbf24, #a78bfa, #6ee7b7);
+  --select-glow: 0 0 15px rgba(251,191,36,0.3);
+}
+
+body {
+  background: var(--bg-dark);
+  background-image: var(--gradient-bg);
+  color: #edf2f7;
+  min-height: 100vh;
+  padding: 0.75rem;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* header responsive */
+.header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.header h1 {
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  font-weight: 700;
+  background: linear-gradient(140deg, #fcd34d, #a78bfa, #6ee7b7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--silver);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: rgba(251, 191, 36, 0.12);
+  padding: 0.2rem 0.9rem;
+  border-radius: 40px;
+  border: 1px solid rgba(251,191,36,0.2);
+  font-weight: 500;
+  font-size: 0.75rem;
+  color: #fcd34d;
+}
